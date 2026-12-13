@@ -3,7 +3,7 @@
 **Faculté des Sciences de Sfax – Département d'informatique et des Communications**
 **Matière :** Architecture MicroServices – **Filière :** MPSRCC1 – **Année :** 2026-2027
 **Enseignantes :** Corinne Amel ZAYANI, Amal ABID
-**Étudiante :** Amal ABID *(à adapter)*
+**Étudiante :** Akermi Hanen
 
 ---
 
