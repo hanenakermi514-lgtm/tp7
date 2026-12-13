@@ -128,27 +128,37 @@ Vérification dans config-service : deux sources de propriétés, `assistant-ser
 > 📷 **<img width="1861" height="965" alt="Capture d&#39;écran 2026-12-05 212003" src="https://github.com/user-attachments/assets/828b63b1-13a9-4c8a-8d6b-51017f41ea94" />
 ** – Q2 : « Combien font 8 plus 2 ? » → 10
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_212022.png]** – Q3 : « Multiplie 6 par 7 » → 42
+> 📷 **<img width="1910" height="962" alt="Capture d&#39;écran 2026-12-05 212022" src="https://github.com/user-attachments/assets/20b1fcff-8a44-4dd0-97aa-7a732164efa2" />
+** – Q3 : « Multiplie 6 par 7 » → 42
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_212040.png]** – Q4 : « Divise 7 par 0 » → division par zéro impossible
+> 📷 **<img width="1913" height="983" alt="Capture d&#39;écran 2026-12-05 212040" src="https://github.com/user-attachments/assets/85834532-3774-4dff-8aec-8e8afe3f04ef" />
+** – Q4 : « Divise 7 par 0 » → division par zéro impossible
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_212101.png]** – Q5 : enregistrement de la somme de 8 et 2 (opération n°1)
+> 📷 **<img width="1815" height="941" alt="Capture d&#39;écran 2026-12-05 212101" src="https://github.com/user-attachments/assets/ba0b994d-b46d-4395-ad00-83bf0a3aff35" />
+** – Q5 : enregistrement de la somme de 8 et 2 (opération n°1)
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_212123.png]** – Q6 (première tentative, question incomplète) → « Opération enregistrée. Que souhaitez-vous faire ensuite ? »
+> 📷 **<img width="1831" height="982" alt="Capture d&#39;écran 2026-12-05 212123" src="https://github.com/user-attachments/assets/b1df0c0f-1920-47f4-8db5-f3ba5e0fd91b" />
+** – Q6 (première tentative, question incomplète) → « Opération enregistrée. Que souhaitez-vous faire ensuite ? »
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_212145.png]** – Q6 : produit de 6 par 7, puis division de 7 par 2 → opérations n°3 et n°4
+> 📷 **<img width="1765" height="945" alt="Capture d&#39;écran 2026-12-05 212145" src="https://github.com/user-attachments/assets/7628a249-68b6-485b-b7e6-9c2ef438f8db" />
+** – Q6 : produit de 6 par 7, puis division de 7 par 2 → opérations n°3 et n°4
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_212201.png]** – Q7 : « Enregistre la racine de 9 » → JE NE SAIS PAS
+> 📷 **<img width="1686" height="942" alt="Capture d&#39;écran 2026-12-05 212201" src="https://github.com/user-attachments/assets/c569b050-95af-4208-bef4-6971f31496b7" />
+** – Q7 : « Enregistre la racine de 9 » → JE NE SAIS PAS
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_212221.png]** – Q8 : liste des opérations enregistrées
+> 📷 **<img width="1840" height="935" alt="Capture d&#39;écran 2026-12-05 212221" src="https://github.com/user-attachments/assets/256c453c-3c75-4390-a66d-51abb255703b" />
+** – Q8 : liste des opérations enregistrées
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_212245.png]** – Q9 : « multiplie le résultat de la première par 3 » → 30 (mémoire)
+> 📷 **<img width="1810" height="960" alt="Capture d&#39;écran 2026-12-05 212245" src="https://github.com/user-attachments/assets/acdd1199-94d7-420c-80ae-e385aa6902a4" />
+** – Q9 : « multiplie le résultat de la première par 3 » → 30 (mémoire)
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_212303.png]** – Q10 : capitale de la Tunisie → JE NE SAIS PAS
+> 📷 **<img width="1892" height="940" alt="Capture d&#39;écran 2026-12-05 212303" src="https://github.com/user-attachments/assets/2adc7cd4-512f-44bd-9762-c21f2129da8b" />
+** – Q10 : capitale de la Tunisie → JE NE SAIS PAS
 
 **Vérification REST :** `GET /operations` sur `historique-service` (8082) montre les opérations créées par l'agent : l'API REST et les outils MCP partagent le même `OperationService`.
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_212332.png]** – GET /operations (8082) : opérations créées par l'agent via MCP
+> 📷 **<img width="1900" height="972" alt="Capture d&#39;écran 2026-12-05 212332" src="https://github.com/user-attachments/assets/c811496c-aa4f-49b1-b9ab-3a3d197abeb8" />
+** – GET /operations (8082) : opérations créées par l'agent via MCP
 
 ### Partie E : ce que voit le LLM (DEBUG)
 
@@ -165,11 +175,13 @@ Tests via la passerelle (port 8888) :
 - `GET /historique-service/operations` → l'historique contient l'opération de soustraction 12 − 5 = 7 créée par l'agent ;
 - `GET /calcul-service/calcul/produit?a=4&b=8` → `32` (REST inchangé à travers la passerelle).
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_215841.png]** – GET /assistant-service/outils via la passerelle (8888)
+> 📷 **<img width="1807" height="962" alt="Capture d&#39;écran 2026-12-05 225104" src="https://github.com/user-attachments/assets/8861731d-b4c3-4d39-837c-f4e94266efd8" />
+** – GET /assistant-service/outils via la passerelle (8888)
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_225104.png]** – GET /historique-service/operations via la passerelle : opérations dont la soustraction 12−5 = 7
+> 📷 **** – GET /historique-service/operations via la passerelle : opérations dont la soustraction 12−5 = 7
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-06_110609.png]** – GET /calcul-service/calcul/produit?a=4&b=8 via la passerelle → 32
+> 📷 **<img width="1290" height="468" alt="Capture d&#39;écran 2026-12-06 110609" src="https://github.com/user-attachments/assets/b9ea4e10-3202-43e3-8a30-218211007ed7" />
+** – GET /calcul-service/calcul/produit?a=4&b=8 via la passerelle → 32
 
 Pour l'agent comme pour les autres microservices, le client ne connaît qu'un seul port : **8888**.
 
