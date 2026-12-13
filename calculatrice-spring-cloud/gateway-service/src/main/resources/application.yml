@@ -1,0 +1,71 @@
+
+server:
+  port: 8888
+  forward-headers-strategy: framework
+
+
+spring:
+  application:
+    name: gateway-service
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+
+          routes:
+            - id: calcul-mcp
+              order: -1
+              uri: lb://CALCUL-SERVICE
+              predicates:
+                - Path=/calcul-service/**
+              filters:
+                - RewritePath=/calcul-service/(?<remaining>.*), /$\{remaining}
+
+            - id: historique-mcp
+              order: -1
+              uri: lb://HISTORIQUE-SERVICE
+              predicates:
+                - Path=/historique-service/**
+              filters:
+                - RewritePath=/historique-service/(?<remaining>.*), /$\{remaining}
+
+      loadbalancer:
+        cache:
+          ttl: 5s
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    registry-fetch-interval-seconds: 5
+  instance:
+    instance-id: ${spring.application.name}:${server.port}
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: gateway
+  endpoint:
+    gateway:
+      enabled: true
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: calcul-service
+        url: /calcul-service/v3/api-docs
+      - name: historique-service
+        url: /historique-service/v3/api-docs
+      - name: assistant-service
+        url: /assistant-service/v3/api-docs
+    disable-swagger-default-url: true

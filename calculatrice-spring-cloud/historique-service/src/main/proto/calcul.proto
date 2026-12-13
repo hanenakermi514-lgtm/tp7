@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+// Une classe Java par message (sinon tout serait imbrique dans CalculProto)
+option java_multiple_files = true;
+
+// Paquetage Java du code genere (identique dans les DEUX modules)
+option java_package = "com.exemple.calcul.grpc";
+option java_outer_classname = "CalculProto";
+
+// Paquetage Protobuf : nom du service sur le reseau -> calcul.Calcul
+package calcul;
+
+// Le service de calcul :
+// - Calculer : methode unaire, equivalent gRPC de GET /calcul/{operateur}?a=..&b=.. (TP3, TP4)
+// - Table    : flux serveur, une requete, N reponses (E.3)
+service Calcul {
+  rpc Calculer (CalculRequest) returns (CalculReponse);
+  rpc Table (CalculRequest) returns (stream CalculReponse);
+}
+
+message CalculRequest {
+  string operateur = 1;   // somme, soustraction, produit ou division
+  int32 a = 2;
+  int32 b = 3;
+}
+
+message CalculReponse {
+  string operateur = 1;
+  int32 a = 2;
+  int32 b = 3;
+  double resultat = 4;
+  int32 port = 5;         // port HTTP de l'instance qui a repondu
+}
