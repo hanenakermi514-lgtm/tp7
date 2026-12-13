@@ -175,7 +175,8 @@ Tests via la passerelle (port 8888) :
 - `GET /historique-service/operations` → l'historique contient l'opération de soustraction 12 − 5 = 7 créée par l'agent ;
 - `GET /calcul-service/calcul/produit?a=4&b=8` → `32` (REST inchangé à travers la passerelle).
 
-> 📷 **<img width="1807" height="962" alt="Capture d&#39;écran 2026-12-05 225104" src="https://github.com/user-attachments/assets/8861731d-b4c3-4d39-837c-f4e94266efd8" />
+> 📷 **<img width="1917" height="542" alt="Capture d&#39;écran 2026-12-05 215841" src="https://github.com/user-attachments/assets/2bdee6c5-6024-4641-8f5c-905f0167ce00" />
+
 ** – GET /assistant-service/outils via la passerelle (8888)
 
 > 📷 **<img width="1807" height="962" alt="Capture d&#39;écran 2026-12-05 225104" src="https://github.com/user-attachments/assets/ae63b3d4-c824-4f40-bc0d-453726a17ad8" />
