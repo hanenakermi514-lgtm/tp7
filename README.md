@@ -178,7 +178,8 @@ Tests via la passerelle (port 8888) :
 > 📷 **<img width="1807" height="962" alt="Capture d&#39;écran 2026-12-05 225104" src="https://github.com/user-attachments/assets/8861731d-b4c3-4d39-837c-f4e94266efd8" />
 ** – GET /assistant-service/outils via la passerelle (8888)
 
-> 📷 **** – GET /historique-service/operations via la passerelle : opérations dont la soustraction 12−5 = 7
+> 📷 **<img width="1807" height="962" alt="Capture d&#39;écran 2026-12-05 225104" src="https://github.com/user-attachments/assets/ae63b3d4-c824-4f40-bc0d-453726a17ad8" />
+** – GET /historique-service/operations via la passerelle : opérations dont la soustraction 12−5 = 7
 
 > 📷 **<img width="1290" height="468" alt="Capture d&#39;écran 2026-12-06 110609" src="https://github.com/user-attachments/assets/b9ea4e10-3202-43e3-8a30-218211007ed7" />
 ** – GET /calcul-service/calcul/produit?a=4&b=8 via la passerelle → 32
@@ -187,7 +188,7 @@ Pour l'agent comme pour les autres microservices, le client ne connaît qu'un se
 
 **F.2 – Serveurs MCP derrière la passerelle (STATELESS).** *(À compléter si l'expérience a été faite : URL MCP changées en `http://localhost:8888/calcul-service` et `.../historique-service`, passage en `spring.ai.mcp.server.protocol=STATELESS`, traces `MCP somme` qui alternent entre 8081 et 8083.)*
 
-> 📷 **[À AJOUTER : consoles des deux instances de calcul-service montrant l'alternance des traces MCP somme]**
+
 
 ---
 
