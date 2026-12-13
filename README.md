@@ -64,7 +64,8 @@ LLM, prompt système, *tool calling*, agent, MCP (JSON-RPC sur Streamable HTTP),
 
 **L'API REST est intacte** : `GET /calcul/somme?a=5&b=2` sur l'instance 8081 répond `7`.
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_112342.png]** – Swagger UI de calcul-service (8081) : REST inchangé, somme 5+2 = 7
+<img width="1387" height="977" alt="Capture d&#39;écran 2026-12-05 112342" src="https://github.com/user-attachments/assets/474d0b9a-38b3-4547-9772-d37648faeadc" />
+
 
 ### Partie C : `historique-service` devient un serveur MCP
 
@@ -74,13 +75,14 @@ LLM, prompt système, *tool calling*, agent, MCP (JSON-RPC sur Streamable HTTP),
 
 Vérification : l'API REST de `historique-service` répond toujours comme au TP6 (`POST /operations` → 201).
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_113811.png]** – POST /operations (8082) : somme 5+6 → 201, id 1, résultat 11 (REST inchangé)
+<img width="1740" height="962" alt="Capture d&#39;écran 2026-12-05 113811" src="https://github.com/user-attachments/assets/05dac901-ee97-4363-9346-f7c10307dbce" />
 
 ### Partie D : l'agent `assistant-service`
 
 **D.1 – Clé d'API Groq.** Création d'un compte sur console.groq.com et d'une clé d'API (nom `tp7-calculatrice`) ; modèle utilisé : `openai/gpt-oss-120b`. La clé est lue dans la variable d'environnement `GROQ_API_KEY` et **n'est jamais écrite** dans le projet ni dans le dépôt Git.
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_114010.png]** – Console GroqCloud (page d'accueil)
+<img width="1817" height="1005" alt="Capture d&#39;écran 2026-12-05 114010" src="https://github.com/user-attachments/assets/865f0009-8706-41b0-a207-a7e036e731bf" />
+
 
 > ⚠️ **Ne pas publier la capture `Capture_d_écran_2026-12-05_114144.png`** (page « Here's your API key ») : la clé y apparaît en clair. Si tu veux la montrer, **floute la clé** avant ; sinon laisse-la de côté. Une clé visible dans un dépôt = « non rendu » d'après le sujet.
 
@@ -93,17 +95,20 @@ Vérification : l'API REST de `historique-service` répond toujours comme au TP6
 
 Vérification dans config-service : deux sources de propriétés, `assistant-service.properties` puis `application.properties` (réglages Eureka communs, `calculatrice.equipe`).
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_120143.png]** – localhost:9999/assistant-service/default : configuration servie à l'agent
+<img width="1915" height="636" alt="Capture d&#39;écran 2026-12-05 120143" src="https://github.com/user-attachments/assets/eb29a611-fe50-4514-9dc7-e7ba18f3b7de" />
+
 
 **D.7 – Lancement.** `ASSISTANT-SERVICE` s'inscrit dans Eureka (UP, port 8090) à côté de `CALCUL-SERVICE` (2 instances : 8081 et 8083), `CONFIG-SERVICE`, `GATEWAY-SERVICE` et `HISTORIQUE-SERVICE`.
+<img width="1906" height="928" alt="Capture d&#39;écran 2026-12-05 123236" src="https://github.com/user-attachments/assets/399d8c09-b499-4ea9-aa23-702be9702a5a" />
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_123236.png]** – Tableau de bord Eureka avec ASSISTANT-SERVICE
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_123324.png]** – Swagger UI d'assistant-service (8090), rubrique Actuator
+<img width="1842" height="992" alt="Capture d&#39;écran 2026-12-05 123324" src="https://github.com/user-attachments/assets/b756c87f-2889-4093-a3df-9f119f45f766" />
+
 
 `GET /outils` sur le Swagger de l'agent renvoie les **sept outils** découverts au démarrage sur les deux serveurs MCP : `division`, `produit`, `somme`, `soustraction`, `enregistrerOperation`, `lireOperation`, `listerOperations`. Les parties B et C sont donc validées.
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_124249.png]** – GET /outils : les 7 outils MCP
+<img width="1870" height="958" alt="Capture d&#39;écran 2026-12-05 124249" src="https://github.com/user-attachments/assets/adcc2c9b-85f4-4766-987e-437733e4c662" />
+
 
 **D.8 – Dialogues avec l'agent** (Swagger UI d'assistant-service, conversation `tp7`) :
 
@@ -120,7 +125,8 @@ Vérification dans config-service : deux sources de propriétés, `assistant-ser
 | 9 | « Et maintenant, multiplie le résultat de la première par 3 » | `30` | la **mémoire** de conversation a fourni le 10 |
 | 10 | « Quelle est la capitale de la Tunisie ? » | `JE NE SAIS PAS.` | hors sujet : consigne du prompt système |
 
-> 📷 **[CAPTURE : Capture_d_écran_2026-12-05_212003.png]** – Q2 : « Combien font 8 plus 2 ? » → 10
+> 📷 **<img width="1861" height="965" alt="Capture d&#39;écran 2026-12-05 212003" src="https://github.com/user-attachments/assets/828b63b1-13a9-4c8a-8d6b-51017f41ea94" />
+** – Q2 : « Combien font 8 plus 2 ? » → 10
 
 > 📷 **[CAPTURE : Capture_d_écran_2026-12-05_212022.png]** – Q3 : « Multiplie 6 par 7 » → 42
 
